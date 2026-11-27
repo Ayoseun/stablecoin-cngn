@@ -16,10 +16,11 @@ OUTPUT_ENV="${PACKAGE_DIR}/.env"
 
 echo "=== Building cNGN Move Package ==="
 cd "${PACKAGE_DIR}"
+rm -f Published.toml
 sui move build
 
 echo "=== Publishing Package to Active Sui Network ==="
-GAS_BUDGET=200000000 # 0.2 SUI
+GAS_BUDGET=1500000000 # 1.5 SUI
 
 if ! PUBLISH_RES=$(sui client publish --gas-budget "${GAS_BUDGET}" --json "${PACKAGE_DIR}" 2>&1); then
     echo "❌ Publishing to Sui network failed:"
